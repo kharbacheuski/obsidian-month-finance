@@ -53,15 +53,13 @@ export function getBudgetRows(
             if (!matchesCategory(transaction.category, path)) continue;
 
             if (savingsBudget) {
-                // Savings are net: contributions add up, withdrawals taken back out subtract.
-                if (transaction.isSavings) spent -= transaction.amount;
+                // Savings budgets track contributions only: withdrawals ignore the goal,
+                // so -500 then +300 still counts as 300 put aside, not a negative net.
+                if (transaction.isSavings && transaction.amount < 0) spent += -transaction.amount;
             } else if (!transaction.isSavings && transaction.amount < 0) {
                 spent += -transaction.amount;
             }
         }
-
-        // A budget can only show contributions; a negative net means nothing was put aside.
-        if (savingsBudget) spent = Math.max(spent, 0);
 
         rows.push({ category: name, spent, budget, ratio: spent / budget, isSavings: savingsBudget });
     }

@@ -1,9 +1,8 @@
 import { Transaction, TransactionType } from "./types";
 
-type ColumnKey = "type" | "category" | "name" | "amount" | "day";
+type ColumnKey = "category" | "name" | "amount" | "day";
 
 const HEADER_ALIASES: Record<ColumnKey, string[]> = {
-    type: ["тип", "type", "движение", "приход/расход"],
     category: ["категория", "category", "кат", "статья"],
     name: ["название", "name", "название траты", "описание", "трата", "детали"],
     amount: ["сумма", "amount", "sum", "цена", "стоимость"],
@@ -37,11 +36,8 @@ function isSeparatorRow(row: string): boolean {
     return splitRow(row).every((cell) => /^:?-+:?$/.test(cell));
 }
 
-function parseType(text: string): TransactionType | null {
-    const t = text.trim().toLowerCase();
-    if (["доход", "приход", "income", "in", "+", "плюс"].includes(t)) return "income";
-    if (["расход", "уход", "expense", "out", "-", "минус", "трата"].includes(t)) return "expense";
-    return null;
+function parseType(amount: number): TransactionType {
+    return Math.sign(amount) == -1 ? "expense" : "income";
 }
 
 function parseAmount(text: string): number {
@@ -81,7 +77,7 @@ function tryParseTable(rows: string[]): Transaction[] | null {
     });
 
     if (!columns.has("amount")) return null;
-    if (!columns.has("type") && !columns.has("category") && !columns.has("name")) return null;
+    if (!columns.has("category") && !columns.has("name")) return null;
 
     const transactions: Transaction[] = [];
     // A row without a day inherits the closest day above it, so a series of
@@ -98,13 +94,10 @@ function tryParseTable(rows: string[]): Transaction[] | null {
             return idx === undefined ? "" : (cells[idx] ?? "").trim();
         };
 
-        let type = parseType(get("type"));
         let amount = parseAmount(get("amount"));
-        if (amount === 0 && !type) continue;
+        let type = parseType(amount);
 
-        if (type === "income" && amount < 0) amount = Math.abs(amount);
-        if (type === "expense" && amount > 0) amount = -Math.abs(amount);
-        if (!type) type = amount >= 0 ? "income" : "expense";
+        if (amount === 0 && !type) continue;
 
         const category = get("category") || "Без категории";
         const rowDay = parseDay(get("day"));

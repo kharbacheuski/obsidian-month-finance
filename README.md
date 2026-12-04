@@ -1,49 +1,50 @@
-# Finance Tracker for Obsidian
+# Month Finance
 
-Плагин для управления личными финансами прямо в Obsidian. Данные хранятся в обычной markdown-таблице, а плагин рендерит ниже неё **отдельные секции-карточки**: сколько потрачено за месяц, средний расход в день, сколько отложено в сбережения и bar-график трат по категориям.
+A personal finance plugin for Obsidian. Your data lives in a plain Markdown table, and the plugin renders **card sections below it**: how much you spent this month, average daily spending, how much went into savings, and a bar chart of spending by category.
 
-## Возможности
+## Features
 
-- 📝 **Таблица — просто markdown** — источник данных остаётся обычной md-таблицей, плагин её не трогает и не скрывает.
-- 💸 **Потрачено за месяц** и **средний расход в день** — расходы без сбережений. Средний расход делится на число дней, прошедших по записям таблицы, а «non-zero-days» — на число дней, в которые реально были траты.
-- 🐷 **Накопления в разных валютах** — карточка со списком накоплений из frontmatter `totalSavings` (например, `0.40 ETH`, `1500 USD`), а мелкой строкой — сколько отложено за месяц. Если `totalSavings` не задан, крупно показывается нетто за месяц.
-- 📈 **Bar-график трат по категориям** — горизонтальные бары с процентами и стабильными цветами категорий. Категории с точкой (`Еда.Продукты`) объединяются в одну строку и делятся на цветные сегменты.
-- 🎯 **Бюджет по категориям** — сворачиваемый блок со столбчатой диаграммой: лимиты задаются во frontmatter, заливка показывает, насколько они израсходованы.
-- � **ТОП расходов** — таблица самых крупных трат месяца с суммой и долей от всех расходов; сворачивается в аккордеон.
-- �🎨 **UI в стиле Obsidian** — использует CSS-переменные темы (тёмная и светлая), адаптирован под мобильные экраны.
+- 📝 **The table stays plain Markdown** — the source of truth remains a regular Markdown table; the plugin never edits or hides it.
+- 💸 **Spent this month** and **average daily spending** — the card shows total spending, with spending excluding savings as a subtitle. The average divides by the number of days elapsed according to the table, while "non-zero days" divides by the days that actually had expenses.
+- 💰 **Earned this month and balance** — income for the month, plus a balance card that adds the optional `carryOver` (left over from last month) to income and subtracts expenses.
+- 🐷 **Savings in multiple currencies** — a card listing balances from the `totalSavings` frontmatter field (e.g. `0.40 ETH`, `1500 USD`), with the amount saved this month as a smaller line. Without `totalSavings`, the net amount saved this month is shown large.
+- 📈 **Spending by category bar chart** — horizontal bars with percentages and stable category colors. Dotted categories (`Food.Groceries`) collapse into a single row split into colored segments.
+- 🎯 **Budget by category** — a collapsible column chart: limits are set in the frontmatter, and the fill shows how much of each limit is spent.
+- 🏆 **Top expenses** — a table of the month's largest expenses with amounts and their share of total spending; it collapses into an accordion.
+- 🎨 **Obsidian-style UI** — uses the theme's CSS variables (dark and light) and adapts to mobile screens.
 
-## Как пользоваться
+## Usage
 
-1. Установите плагин и включите его.
-2. Нажмите на иконку кошелька в ленте слева или выполните команду **«Создать финансовую заметку»** — будет создана заметка с текущей датой (например, `11.11.2026.md`) и готовой таблицей.
-3. Записывайте операции в таблицу. Карточки обновятся автоматически.
+1. Install the plugin and enable it.
+2. Click the wallet icon in the ribbon or run the **"Create finance note"** command — a note named with the current date (e.g. `11.11.2026.md`) is created with a ready-to-use table.
+3. Record transactions in the table. The cards update automatically.
 
-## Настройки
+## Settings
 
-Плагин добавляет вкладку настроек (**Настройки → Month Finance**):
+The plugin adds a settings tab (**Settings → Month Finance**):
 
-- **Валюта** — BYN, USD, EUR, RUB или своя (произвольный символ). Используется на карточках, когда в заметке валюта не задана во frontmatter.
-- **Исключать накопления из среднего расхода** — если включено (по умолчанию), траты на накопления не учитываются в среднем расходе за день.
-- **Доп. категории накоплений** — свои ключевые слова через запятую, которые плагин будет считать накоплениями.
-- **Дней в месяце** — делитель для среднего расхода, когда в таблице не заполнен день.
+- **Currency** — BYN, USD, EUR, RUB, or a custom symbol. Used on the cards when a note does not define its own currency in the frontmatter.
+- **Custom currency symbol** — shown when the currency is set to "Custom".
+- **Exclude savings from average** — when enabled (the default), savings transfers are not counted in average daily spending.
+- **Extra savings categories** — your own comma-separated keywords that the plugin also treats as savings.
+- **Days in month** — the divisor for average daily spending when the table has no day filled in.
 
-Раздел **Секции дашборда** — чекбоксы, которыми можно полностью убрать блоки из заметки:
+The **Dashboard sections** group contains toggles that remove whole blocks from the note:
 
-- **Показывать бюджет** — включает сворачиваемый блок «Бюджет по категориям». Сами лимиты задаются в заметке (frontmatter `budget`), а не в настройках — они относятся к конкретному месяцу.
-- **Показывать ТОП расходов** — включает сворачиваемую таблицу с самыми крупными тратами месяца.
-- **Сколько трат выводить** — число строк, вводится вручную (от 1 до 100, по умолчанию 5). Пункт недоступен, пока таблица выключена.
+- **Show budget** — enables the collapsible "Budget by category" block. The limits themselves are set in the note (frontmatter `budget`), not in settings, because they belong to a specific month.
+- **Show top expenses** — enables the collapsible table with the month's largest expenses.
+- **Rows in the top expenses table** — the number of rows, entered manually (1 to 100, default 5). Disabled while the table is turned off.
 
-## Формат таблицы
+## Table format
 
-Таблица должна находиться в заметке с frontmatter `finance: true`. Колонки распознаются по заголовкам (рус./англ.):
+The table must be in a note with `finance: true` in its frontmatter. Columns are recognized by their headers (English/Russian):
 
-| Колонка   | Заголовки (пример)      | Описание                              |
-| --------- | ----------------------- | ------------------------------------- |
-| День      | `День`, `Day`           | День месяца (1–31). Если пусто — берётся ближайший прошедший день |
-| Тип       | `Тип`, `Type`           | `Доход` / `Расход` (приход/уход)      |
-| Категория | `Категория`, `Category` | Например: Продукты, Сбережения        |
-| Название  | `Название`, `Name`      | Что за операция                       |
-| Сумма     | `Сумма`, `Amount`       | Число; знак «−» = расход, «+» = доход |
+| Column   | Header examples         | Description                                    |
+| -------- | ----------------------- | ---------------------------------------------- |
+| Day      | `Day`, `День`           | Day of month (1–31). If empty, the closest preceding day is used |
+| Category | `Category`, `Категория` | For example: Groceries, Savings                |
+| Name     | `Name`, `Название`      | What the transaction is                        |
+| Amount   | `Amount`, `Сумма`       | Number; `−` = expense, `+` = income            |
 
 ```md
 ---
@@ -51,122 +52,122 @@ finance: true
 currency: "₽"
 ---
 
-| День |  Тип   | Категория  | Название             | Сумма |
-| :--: | :----: | :--------- | :------------------- | ----: |
-|  01  | Доход  | Зарплата   | Зарплата за месяц    | 50000 |
-|  03  | Расход | Продукты   | Продукты за неделю   | -1200 |
-|  08  | Расход | Сбережения | Перевод в сбережения | -2000 |
+| Day | Category  | Name                | Amount |
+| :--: | :-------- | :------------------ | -----: |
+|  01  | Salary    | Monthly salary      |  50000 |
+|  03  | Groceries | Weekly groceries    |  -1200 |
+|  08  | Savings   | Transfer to savings |  -2000 |
 ```
 
-Порядок колонок может быть любым, «Сумма» обязательна. Если тип не указан, он определяется по знаку суммы. Валюта задаётся в frontmatter (`currency`); если она не задана, используется валюта из настроек плагина.
+Columns can be in any order; **Amount is required**. The transaction type is determined by the sign of the amount. The currency is set in the frontmatter (`currency`); if it is not set, the currency from the plugin settings is used.
 
-Если в строке не заполнена колонка «День», плагин подставляет **ближайший прошедший день** — последний заполненный выше в таблице. Поэтому серию трат за одно число можно не нумеровать каждую:
+If the "Day" column is empty in a row, the plugin uses the **closest preceding day** — the last day filled in above the row. This means you don't have to number every row in a series of expenses on the same date:
 
 ```md
-| День |  Тип   | Категория | Название             | Сумма |
-| :--: | :----: | :-------- | :------------------- | ----: |
-|  03  | Расход | Продукты  | Продукты за неделю   | -1200 |
-|      | Расход | Кафе      | Обед                 |  -15  |
-|      | Расход | Транспорт | Метро                |  -2   |
+| Day | Category  | Name             | Amount |
+| :--: | :-------- | :--------------- | -----: |
+|  03  | Groceries | Weekly groceries |  -1200 |
+|      | Cafe      | Lunch            |    -15 |
+|      | Transport | Metro            |     -2 |
 ```
 
-### Категории и подкатегории
+### Categories and subcategories
 
-Категорию можно задавать иерархически через точку: `Еда.Продукты`, `Еда.Рестораны`, `Еда.Продукты.Молочные`. На bar-графике все подкатегории одного родителя (`Еда`) показываются **одной строкой**, разделённой на сегменты в оттенках цвета родителя. Наведите курсор на сегмент — появится подсказка с названием подкатегории и суммой трат по ней; наведите на название строки — увидите разбивку по всем подкатегориям.
+Categories can be hierarchical using dots: `Food.Groceries`, `Food.Restaurants`, `Food.Groceries.Dairy`. On the bar chart, all subcategories of the same parent (`Food`) are shown as **one row**, split into segments in shades of the parent's color. Hover over a segment to see a tooltip with the subcategory name and its spending; hover over the row label to see the breakdown across all subcategories.
 
 ```md
-| День |  Тип   | Категория        | Название           | Сумма |
-| :--: | :----: | :--------------- | :----------------- | ----: |
-|  02  | Расход | Еда.Продукты     | Продукты за неделю | -1200 |
-|  05  | Расход | Еда.Рестораны    | Ужин с друзьями    | -800  |
+| Day | Category         | Name                | Amount |
+| :--: | :--------------- | :------------------ | -----: |
+|  02  | Food.Groceries   | Weekly groceries    |  -1200 |
+|  05  | Food.Restaurants | Dinner with friends |   -800 |
 ```
 
-### Бюджет по категориям
+### Budget by category
 
-Категории можно задать лимит на месяц во frontmatter заметки — в поле `budget`. Лимит указывается для категории верхнего уровня (без подкатегорий):
+You can give categories a monthly limit in the note's frontmatter — in the `budget` field. The limit is specified for a top-level category (without subcategories):
 
 ```yaml
 ---
 finance: true
 currency: "₽"
 budget:
-    Еда: 5000
-    Транспорт: 1000
-    Развлечения: 2000
+    Food: 5000
+    Transport: 1000
+    Entertainment: 2000
 ---
 ```
 
-Тогда в дашборде появляется отдельная **столбчатая диаграмма «Бюджет по категориям»**. Все столбики одной высоты (100% = лимит), а заливка показывает, какая доля лимита уже израсходована:
+The dashboard then shows a separate **"Budget by category" column chart**. All columns have the same height (100% = limit), and the fill shows how much of the limit has been spent:
 
-- цвет заливки совпадает с цветом категории в графике «Траты по категориям»;
-- под столбиком — название категории и сумма лимита, сверху — процент использования;
-- при превышении лимита рядом с процентом показывается перерасход в скобках (`132% (−600 ₽)`), красным;
-- при наведении на столбик показывается подсказка: потрачено / лимит, процент, остаток или перерасход;
-- в шапке карточки — суммарный итог по всем бюджетам с общей полосой прогресса.
+- the fill color matches the category color in the "Spending by category" chart;
+- under each column are the category name and the limit amount, with the usage percentage above;
+- when a limit is exceeded, the overrun is shown next to the percentage in parentheses (`132% (−600 ₽)`), in red;
+- hovering over a column shows a tooltip: spent / limit, percentage, remaining or overrun;
+- the card header shows the total across all budgets with an overall progress bar.
 
-Бюджет сравнивается с тратами **без накоплений**. Если для категории лимит задан, а трат ещё не было, она всё равно показывается с 0%.
+Budgets are compared against spending **excluding savings**. If a category has a limit but no spending yet, it is still shown at 0%.
 
-**Иерархические категории.** Бюджет понимает точечную нотацию так же, как и основной график:
+**Hierarchical categories.** Budgets understand dot notation just like the main chart:
 
-- лимит на родителя (`Еда: 5000`) учитывает все его подкатегории — `Еда.Продукты`, `Еда.Рестораны` и т. д.;
-- лимит на подкатегорию (`Еда.Продукты: 2000`) считает только её траты;
-- можно задать оба сразу — в диаграмме появятся две отдельные колонки: общая по `Еда` и отдельная по `Еда.Продукты`;
-- цвет подкатегории берётся у родителя, так что визуально видно, к какой группе она относится.
+- a limit on a parent (`Food: 5000`) covers all its subcategories — `Food.Groceries`, `Food.Restaurants`, and so on;
+- a limit on a subcategory (`Food.Groceries: 2000`) counts only its spending;
+- you can set both at once — the chart will show two separate columns: the total for `Food` and a separate one for `Food.Groceries`;
+- a subcategory takes its parent's color, so you can visually tell which group it belongs to.
 
-**Накопления.** Категориям-накоплениям тоже можно задать сумму в `budget` — это будет цель «отложить за месяц»:
+**Savings.** Savings categories can also have an amount in `budget` — this becomes a "save this month" goal:
 
 ```yaml
 budget:
-    Накопления: 5000
+    Savings: 5000
 ```
 
-Считается по фактическим переводам в накопления: в цель идут только внесённые суммы, а снятия её не уменьшают. Для таких столбиков логика инвертирована: при достижении цели (100% и больше) процент становится зелёным, а в подсказке пишется «Цель выполнена» вместо «Перерасход».
+It is calculated from actual transfers into savings: only contributions count toward the goal, and withdrawals do not reduce it. For these columns the logic is inverted: once the goal is reached (100% and above), the percentage turns green and the tooltip says "Goal reached" instead of "Over budget".
 
-Диаграмму можно выключить в настройках плагина (**Секции дашборда → «Показывать бюджет»**). Блок сворачивается кликом по заголовку — как и таблица «ТОП расходов»: справа в заголовке показывается общий процент использования бюджета (красным при перерасходе).
+The chart can be disabled in the plugin settings (**Dashboard sections → "Show budget"**). The block collapses when you click its header — just like the "Top expenses" table: the header on the right shows the overall budget usage percentage (in red when over budget).
 
-### ТОП расходов
+### Top expenses
 
-Ниже графиков выводится таблица **«ТОП расходов»** — самые крупные траты месяца:
+Below the charts, a **"Top expenses"** table lists the month's largest expenses:
 
-- строки отсортированы по сумме, рядом показана доля траты от всех расходов (без накоплений);
-- одинаковые операции (совпадают «Название» и «Категория») суммируются в одну строку, в колонке «День» тогда показывается `×N` — число операций (наведите курсор, чтобы увидеть точное значение);
-- цветная точка слева совпадает с цветом категории в графике «Траты по категориям»;
-- справа в заголовке — сумма всех трат из таблицы;
-- клик по заголовку сворачивает и разворачивает таблицу (аккордеон).
+- rows are sorted by amount, with each expense's share of total spending (excluding savings) shown next to it;
+- identical operations (same "Name" and "Category") are merged into one row, and the "Day" column then shows `×N` — the number of operations (hover to see the exact value);
+- the colored dot on the left matches the category color in the "Spending by category" chart;
+- the header on the right shows the sum of the listed expenses;
+- clicking the header collapses and expands the table (accordion).
 
-Число строк и показ таблицы настраиваются в разделе **Секции дашборда** в настройках плагина. Если в таблице нет колонки «Название», вместо описания используется категория.
+The number of rows and whether the table is shown are configured in the **Dashboard sections** settings. If the table has no "Name" column, the category is used instead of the description.
 
-### Средний расход в день
+### Average daily spending
 
-- **Средний расход в день** = расходы без сбережений ÷ число дней, прошедших по календарю записей (последний день, который встречается в таблице). Если в таблице есть записи 1, 2, 7 и 8 числа, сумма делится на 8. В настройках можно включить учёт накоплений в этом расчёте.
-- **Non-zero-days расход** = расходы без сбережений ÷ число дней, в которые реально были траты. Для того же примера — деление на 4 (3–6 числа трат не было).
+- **Average daily spending** = spending excluding savings ÷ the number of days elapsed according to the table (the last day that appears in the table). If the table has entries on the 1st, 2nd, 7th, and 8th, the sum is divided by 8. You can include savings in this calculation in the settings.
+- **Non-zero-days average** = spending excluding savings ÷ the number of days that actually had spending. For the same example, it divides by 4 (there was no spending on the 3rd–6th).
 
-Если колонка «День» не заполнена, средний расход считается по числу дней из настроек (по умолчанию 30).
+If the "Day" column is empty, the average is calculated using the number of days from the settings (30 by default).
 
-### Сбережения
+### Savings
 
-Расходы в категориях-сбережениях не попадают в «Потрачено за месяц» и в bar-график — они суммируются в «Накопления за месяц» и показываются мелкой строкой в карточке накоплений. По умолчанию распознаются категории, содержащие: _сбережен_, _накоплен_, _savings_, _сэйвинг_, _вклад_, _инвест_, _копилка_. Можно задать свою категорию в frontmatter:
+Spending in savings categories is not included in "Spent this month" or the bar chart — it is summed up in "Savings this month" and shown as a small line on the savings card. By default, categories containing the following are recognized: _сбережен_, _накоплен_, _savings_, _сэйвинг_, _сейвинг_, _вклад_, _инвест_, _копилка_. You can set your own category in the frontmatter:
 
 ```yaml
 ---
 finance: true
 currency: "₽"
-savingsCategory: "Сбережения"
+savingsCategory: "Savings"
 ---
 ```
 
-**Снятие из накоплений.** Если в категории-накоплении указан тип `Доход`, это трактуется как «взяли из накоплений», и сумма вычитается из отложенного за месяц:
+**Withdrawing from savings.** If a savings category has a negative amount, it is treated as "took money out of savings", and the amount is subtracted from the month's savings:
 
-| День |  Тип   | Категория  | Название              | Сумма |
-| :--: | :----: | :--------- | :-------------------- | ----: |
-|  08  | Расход | Накопления | Отложил в копилку     |  -300 |
-|  20  | Доход  | Накопления | Снял из копилки       |   700 |
+| Day | Category | Name                  | Amount |
+| :--: | :-------- | :-------------------- | -----: |
+|  08  | Savings  | Moved to piggy bank   |   -300 |
+|  20  | Savings  | Withdrew from savings |    700 |
 
-Итог «Накопления в этом месяце» = `300 − 700 = −400`, и подсказка в карточке накоплений покажет именно отрицательное значение.
+The result for "Savings this month" is `300 − 700 = −400`, and the tooltip on the savings card shows that negative value.
 
-В диаграмме бюджета снятия не учитываются: цель показывает только то, сколько реально отложено. Например, сняли 500, затем положили 300 — в бюджете будет `300` (300 из 5000, 6%), а не `−200` и не `0`.
+Withdrawals are not counted in the budget chart: the goal shows only how much was actually put aside. For example, if you withdrew 500 and then deposited 300, the budget shows `300` (300 out of 5000, 6%), not `−200` and not `0`.
 
-Общие накопления на текущий момент задаются в frontmatter `totalSavings` — можно одной суммой в базовой валюте, а можно списком в разных валютах (каждая запись — `сумма ВАЛЮТА`):
+Your current total savings are set in the `totalSavings` frontmatter field — either as a single amount in the base currency or as a list in different currencies (each entry is `amount CURRENCY`):
 
 ```yaml
 ---
@@ -179,16 +180,16 @@ totalSavings:
 ---
 ```
 
-Эти значения показываются крупно в карточке «Всего накоплено», а «отложено в сбережения за месяц» — мелким шрифтом под ними. Если `totalSavings` не задан, карточка просто показывает сумму, отложенную за месяц.
+These values are shown large on the "Savings" card, with "saved this month" in smaller text beneath them. If `totalSavings` is not set, the card simply shows the amount saved this month.
 
-## Разработка
+## Development
 
 ```bash
 npm install
-npm run dev      # watch-сборка в out/main.js
-npm run build    # production-сборка с проверкой типов
+npm run dev      # watch build to out/main.js
+npm run build    # production build with type checking
 ```
 
-## Лицензия
+## License
 
 MIT

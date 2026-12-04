@@ -68,7 +68,7 @@ export default class FinanceDashboard {
                 .map((c) => (c.textContent ?? "").trim().toLowerCase().replace(/\s+/g, ""))
                 .join(" ");
             if (headerText.includes("сумма") || headerText.includes("amount") || headerText.includes("sum")) {
-                return table as HTMLTableElement;
+                return table;
             }
         }
         return null;
@@ -88,7 +88,7 @@ export default class FinanceDashboard {
 
         const id = ++this.renderId;
         const cache = this.app.metadataCache.getFileCache(this.file);
-        const fm = cache?.frontmatter as FinanceFrontmatter | undefined;
+        const fm = cache?.frontmatter
         this.currency = fm?.currency || resolveCurrencySymbol(this.settings);
         this.savingsCategories = [
             ...(this.parseSavingsCategories(fm?.savingsCategory) ?? []),
@@ -187,7 +187,7 @@ export default class FinanceDashboard {
 
         this.renderOverviewCards();
 
-        const categoryStats = [...this.stats!.categories, ...this.stats!.savingsCategories];
+        const categoryStats = [...this.stats.categories, ...this.stats.savingsCategories];
 
         // One palette for both charts so a category keeps the same color everywhere.
         const colorMap = getCategoryColors([

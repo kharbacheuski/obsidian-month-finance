@@ -105,6 +105,7 @@ export default class FinanceDashboard {
         this.stats = computeStats(this.transactions, {
             savingsCategories: this.savingsCategories,
             excludeSavingsFromAverage: this.settings.excludeSavingsFromAverage,
+            excludeFromAverageCategories: this.parseExcludedCategories(this.settings.excludeFromAverageCategories),
             daysInMonth: this.settings.daysInMonth,
         });
         this.render();
@@ -125,6 +126,14 @@ export default class FinanceDashboard {
     }
 
     private parseExtraSavingsCategories(raw: string): string[] {
+        return this.parseCategoryList(raw);
+    }
+
+    private parseExcludedCategories(raw: string): string[] {
+        return this.parseCategoryList(raw);
+    }
+
+    private parseCategoryList(raw: string): string[] {
         return raw
             .split(/[\n,;]+/)
             .map((item) => item.trim())

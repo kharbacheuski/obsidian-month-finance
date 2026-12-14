@@ -7,6 +7,7 @@ export type SavingsMatcher = (category: string) => boolean;
 export interface ComputeStatsOptions {
     savingsCategories?: string[];
     excludeSavingsFromAverage?: boolean;
+    excludeFromAverageCategories?: string[];
     daysInMonth?: number;
 }
 
@@ -22,6 +23,29 @@ export function createSavingsMatcher(custom?: string[]): SavingsMatcher {
     return (category) => {
         const normalized = category.trim().toLowerCase();
         return keywords.some((keyword) => normalized.includes(keyword));
+    };
+}
+
+export type CategoryMatcher = (category: string) => boolean;
+
+function normalizeCategoryPath(category: string): string {
+    return category.trim().replace(/^\.+/, "").replace(/\.+$/, "").replace(/\s+/g, " ").toLowerCase();
+}
+
+/**
+ * Matches a category (or its parent, e.g. `Food.Groceries` -> `Food`) against
+ * the excluded list. Matching is case-insensitive and supports both exact
+ * categories and dotted subcategories: excluding `Food` also excludes
+ * `Food.Groceries`, while `Food.Groceries` excludes only that subcategory.
+ */
+export function createCategoryMatcher(categories?: string[]): CategoryMatcher {
+    const paths = (categories ?? []).map(normalizeCategoryPath).filter(Boolean);
+    if (!paths.length) return () => false;
+
+    return (category) => {
+        const path = normalizeCategoryPath(category);
+        if (!path) return false;
+        return paths.some((excluded) => path === excluded || path.startsWith(`${excluded}.`));
     };
 }
 
@@ -86,12 +110,14 @@ export function computeStats(transactions: Transaction[], options?: ComputeStats
     let totalExpense = 0;
     let savings = 0;
     let expenseExclSavings = 0;
+    let avgExcludedExpense = 0;
     let daysElapsed = 0;
     const catMap = new Map<string, CategoryGroup>();
     const savingsMap = new Map<string, CategoryGroup>();
-    const spendDaysExclSavings = new Set<number>();
     const spendDaysAll = new Set<number>();
+    const spendDaysExclSavingsAndExcluded = new Set<number>();
     const isSavings = createSavingsMatcher(options?.savingsCategories);
+    const isAverageExcluded = createCategoryMatcher(options?.excludeFromAverageCategories);
 
     for (const t of transactions) {
         if (isValidDay(t.day)) {
@@ -119,7 +145,14 @@ export function computeStats(transactions: Transaction[], options?: ComputeStats
         }
 
         expenseExclSavings += amt;
-        if (isValidDay(t.day)) spendDaysExclSavings.add(t.day);
+
+        // Categories excluded from the average are still regular spending:
+        // they stay in the charts and totals, only the daily average ignores them.
+        if (isAverageExcluded(t.category)) {
+            avgExcludedExpense += amt;
+        } else if (isValidDay(t.day)) {
+            spendDaysExclSavingsAndExcluded.add(t.day);
+        }
 
         addToGroups(catMap, t.category, amt);
     }
@@ -130,8 +163,10 @@ export function computeStats(transactions: Transaction[], options?: ComputeStats
     const count = transactions.length;
     const days = daysElapsed || (options?.daysInMonth ?? 30);
     const excludeSavings = options?.excludeSavingsFromAverage ?? true;
-    const avgBase = excludeSavings ? expenseExclSavings : totalExpense;
-    const spendDays = excludeSavings ? spendDaysExclSavings : spendDaysAll;
+    const avgBase = (excludeSavings ? expenseExclSavings : totalExpense) - avgExcludedExpense;
+    // When savings are excluded from the average, days that only had excluded or
+    // savings spending should not count towards the non-zero-days divisor.
+    const spendDays = excludeSavings ? spendDaysExclSavingsAndExcluded : spendDaysAll;
     const avgDailyExpense = avgBase / days;
     const nonZeroAvgDailyExpense = spendDays.size ? avgBase / spendDays.size : 0;
 

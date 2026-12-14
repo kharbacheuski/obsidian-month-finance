@@ -27,6 +27,7 @@ The plugin adds a settings tab (**Settings → Month Finance**):
 - **Custom currency symbol** — shown when the currency is set to "Custom".
 - **Exclude savings from average** — when enabled (the default), savings transfers are not counted in average daily spending.
 - **Extra savings categories** — your own comma-separated keywords that the plugin also treats as savings.
+- **Exclude categories from average daily spending** — comma-separated categories whose amounts are left out of the **Average daily spending** calculation. They still count in totals and charts; subcategories are covered too (`Food` also excludes `Food.Groceries`).
 - **Days in month** — the divisor for average daily spending when the table has no day filled in.
 
 The **Dashboard sections** group contains toggles that remove whole blocks from the note:
@@ -141,6 +142,8 @@ The number of rows and whether the table is shown are configured in the **Dashbo
 
 - **Average daily spending** = spending excluding savings ÷ the number of days elapsed according to the table (the last day that appears in the table). If the table has entries on the 1st, 2nd, 7th, and 8th, the sum is divided by 8. You can include savings in this calculation in the settings.
 - **Non-zero-days average** = spending excluding savings ÷ the number of days that actually had spending. For the same example, it divides by 4 (there was no spending on the 3rd–6th).
+
+Amounts from categories listed in **Exclude categories from average daily spending** (plugin settings) are subtracted from the numerator of both averages and do not count as spending days for the non-zero-days average.
 
 If the "Day" column is empty, the average is calculated using the number of days from the settings (30 by default).
 

@@ -7,6 +7,7 @@ export interface FinanceTrackerSettings {
     customCurrency: string;
     excludeSavingsFromAverage: boolean;
     extraSavingsCategories: string;
+    excludeFromAverageCategories: string;
     daysInMonth: number;
     showBudget: boolean;
     showTopExpenses: boolean;
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: FinanceTrackerSettings = {
     customCurrency: "",
     excludeSavingsFromAverage: true,
     extraSavingsCategories: "",
+    excludeFromAverageCategories: "",
     daysInMonth: 30,
     showBudget: true,
     showTopExpenses: true,
@@ -95,6 +97,16 @@ export class FinanceSettingTab extends PluginSettingTab {
                     .setPlaceholder(CURRENT_LOCALE.settingsExtraSavingsPlaceholder)
                     .setValue(this.plugin.settings.extraSavingsCategories)
                     .onChange((value) => this.update("extraSavingsCategories", value)),
+            );
+
+        new Setting(containerEl)
+            .setName(CURRENT_LOCALE.settingsExcludeFromAverage)
+            .setDesc(CURRENT_LOCALE.settingsExcludeFromAverageDesc)
+            .addTextArea((text) =>
+                text
+                    .setPlaceholder(CURRENT_LOCALE.settingsExcludeFromAveragePlaceholder)
+                    .setValue(this.plugin.settings.excludeFromAverageCategories)
+                    .onChange((value) => this.update("excludeFromAverageCategories", value)),
             );
 
         new Setting(containerEl)
